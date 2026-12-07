@@ -297,19 +297,19 @@ fun HomeScreen(vm: TasbihViewModel) {
                         label = "غروب برتقالي",
                         dot = Color(0xFFF97316),
                         selected = vm.theme == SunsetTheme.ORANGE,
-                        onClick = { vm.setTheme(SunsetTheme.ORANGE) },
+                        onClick = { vm.selectTheme(SunsetTheme.ORANGE) },
                     )
                     ThemeChip(
                         label = "شفق بنفسجي",
                         dot = Color(0xFFC084FC),
                         selected = vm.theme == SunsetTheme.VIOLET,
-                        onClick = { vm.setTheme(SunsetTheme.VIOLET) },
+                        onClick = { vm.selectTheme(SunsetTheme.VIOLET) },
                     )
                     ThemeChip(
                         label = "ليل بنجوم",
                         dot = Color(0xFF818CF8),
                         selected = vm.theme == SunsetTheme.NIGHT,
-                        onClick = { vm.setTheme(SunsetTheme.NIGHT) },
+                        onClick = { vm.selectTheme(SunsetTheme.NIGHT) },
                     )
                 }
             }

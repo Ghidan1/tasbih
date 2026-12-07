@@ -40,7 +40,7 @@ class TasbihViewModel(app: Application) : AndroidViewModel(app) {
     )
         private set
 
-    fun setTheme(t: SunsetTheme) {
+    fun selectTheme(t: SunsetTheme) {
         theme = t
         store.setTheme(t.name)
     }
