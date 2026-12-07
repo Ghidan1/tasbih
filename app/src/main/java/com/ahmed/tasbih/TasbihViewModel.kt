@@ -12,6 +12,7 @@ import androidx.lifecycle.AndroidViewModel
 import com.ahmed.tasbih.data.Dhikr
 import com.ahmed.tasbih.data.LocalStore
 import com.ahmed.tasbih.data.PresetDhikrs
+import com.ahmed.tasbih.ui.SunsetTheme
 
 enum class Screen { HOME, COUNTER }
 
@@ -32,6 +33,17 @@ class TasbihViewModel(app: Application) : AndroidViewModel(app) {
 
     var dailyTotal by mutableStateOf(store.dailyTotal())
         private set
+
+    /** Selected sunset theme, persisted on-device. */
+    var theme by mutableStateOf(
+        runCatching { SunsetTheme.valueOf(store.theme()) }.getOrDefault(SunsetTheme.ORANGE),
+    )
+        private set
+
+    fun setTheme(t: SunsetTheme) {
+        theme = t
+        store.setTheme(t.name)
+    }
 
     /** "Add dhikr" dialog open. */
     var showAddDialog by mutableStateOf(false)

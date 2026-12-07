@@ -73,4 +73,11 @@ class LocalStore(context: Context) {
             .putString("daily_date", todayString())
             .apply()
     }
+
+    /** Selected sunset theme ("ORANGE" by default). */
+    fun theme(): String = prefs.getString("theme", "ORANGE") ?: "ORANGE"
+
+    fun setTheme(name: String) {
+        prefs.edit().putString("theme", name).apply()
+    }
 }

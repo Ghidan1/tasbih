@@ -13,12 +13,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.ViewModelProvider
 import com.ahmed.tasbih.ui.CounterScreen
 import com.ahmed.tasbih.ui.HomeScreen
+import com.ahmed.tasbih.ui.LocalPalette
 import com.ahmed.tasbih.ui.TasbihTheme
 
 class MainActivity : ComponentActivity() {
@@ -28,12 +28,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         vm = ViewModelProvider(this)[TasbihViewModel::class.java]
         setContent {
-            TasbihTheme {
+            TasbihTheme(theme = vm.theme) {
+                val palette = LocalPalette.current
                 // Force RTL for the Arabic UI regardless of system language.
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                     Surface(
                         modifier = Modifier.fillMaxSize(),
-                        color = Color(0xFF1E1836),
+                        color = palette.background,
                     ) {
                         // Soft, calm screen transitions — fade + gentle slide.
                         AnimatedContent(
